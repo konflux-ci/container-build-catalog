@@ -16,6 +16,15 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.12.2
+
+### Changed
+
+- Pin `ta-generator@v1.2.0` and right-size TA/prefetch resources (KONFLUX-14361 / KONFLUX-16476).
+- `use-trusted-artifact`: `2Gi`/`350m` via recipe `additionalSteps`.
+- `create-trusted-artifact`: `8Gi`/`1100m` (req=lim, no `limits.cpu`).
+- `prefetch-dependencies`: `6Gi`/`1950m` (inherits from base).
+
 ## 0.12.1
 
 - Hermeto release - <https://github.com/hermetoproject/hermeto/releases/tag/0.65.1>

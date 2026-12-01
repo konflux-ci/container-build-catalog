@@ -11,6 +11,16 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.16.2
+
+### Changed
+
+- Pin `ta-generator@v1.2.0` and set `use-trusted-artifact` to fleet MAX+5% `256Mi`/`200m` via recipe `additionalSteps` (replacing generator `add:` so resources survive regenerate).
+
+### Fixed
+
+- Keep `trusted-ca` `volumeMounts` on `use-trusted-artifact` when owning that step via `additionalSteps`.
+
 ## 0.16.1
 
 ### Fixed

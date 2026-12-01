@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.7
+
+### Changed
+
+- Pin `ta-generator@v1.2.0` and set `create-trusted-artifact` to fleet MAX+5% `2Gi`/`900m` via recipe `additionalSteps`.
+
 ## 0.2.6
 
 ### Changed

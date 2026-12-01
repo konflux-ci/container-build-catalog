@@ -9,6 +9,14 @@ When you make changes without bumping the version right away, document them here
 If that's not something you ever plan to do, consider removing this section.
 -->
 
+*Nothing yet.*
+
+## 0.2.6
+
+### Changed
+
+- Pin `ta-generator@v1.2.0` and override `use-trusted-artifact` to analyzer floor `64Mi`/`50m` via recipe `additionalSteps`.
+
 ## 0.2.5
 
 ### Changed

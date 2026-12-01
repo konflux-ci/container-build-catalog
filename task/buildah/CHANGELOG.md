@@ -11,6 +11,12 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.16.2
+
+### Changed
+
+- No functional change; companion oci-ta sets `use-trusted-artifact` computeResources via recipe `additionalSteps` after `ta-generator@v1.2.0` (KONFLUX-16476).
+
 ## 0.16.1
 
 ### Fixed

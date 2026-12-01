@@ -16,6 +16,12 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.12.2
+
+### Changed
+
+- Right-size `prefetch-dependencies` for OOM relief (KONFLUX-14361): memory `3Gi` → `6Gi` (req=lim), CPU request `1` → `1950m`, remove `limits.cpu`.
+
 ## 0.12.1
 
 - Hermeto release - <https://github.com/hermetoproject/hermeto/releases/tag/0.65.1>

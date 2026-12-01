@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.7
+
+### Changed
+
+- Version aligned with `git-clone-oci-ta`. `create-trusted-artifact` min floors remain `256Mi`/`100m`.
+
 ## 0.2.6
 
 ### Changed

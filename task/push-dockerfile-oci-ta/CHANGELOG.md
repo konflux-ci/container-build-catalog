@@ -11,6 +11,12 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.3.2
+
+### Changed
+
+- Pin `ta-generator@v1.2.0` and set `use-trusted-artifact` to fleet MAX+5% `768Mi`/`300m` via recipe `additionalSteps`.
+
 ## 0.3.1
 
 ### Fixed

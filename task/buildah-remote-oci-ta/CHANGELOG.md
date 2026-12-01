@@ -11,6 +11,12 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.16.2
+
+### Changed
+
+- Right-size `use-trusted-artifact` to fleet MAX+5% `3Gi`/`850m` (remote unpacks larger artifacts than local `buildah-oci-ta`).
+
 ## 0.16.1
 
 ### Fixed

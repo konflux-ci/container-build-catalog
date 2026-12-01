@@ -1,10 +1,12 @@
 ---
+# Note: use-trusted-artifact is an additionalStep (not recipe `add:`) so
+# computeResources survive `hack/generate-ta-tasks.sh` / check-ta CI.
+# Sized from fleet MAX+5% (15d / 5% margin, 2026-11-12): ~246Mi → 256Mi.
+# Deleting generator `add: [use-source, use-prefetch]` is intentional — those
+# shortcuts cannot carry per-step computeResources through regenerate.
 base: ../buildah/buildah.yaml
 removeParams:
   - BUILDER_IMAGE
-add:
-  - use-source
-  - use-prefetch
 newPrefetchNaming: true
 removeWorkspaces:
   - source
@@ -13,3 +15,36 @@ replacements:
   workspaces.source.path: /var/workdir
 regexReplacements:
   "/workspace(/.*)": /var/workdir$1
+addParams:
+  - name: SOURCE_ARTIFACT
+    type: string
+    description: The Trusted Artifact URI pointing to the artifact with
+      the application source code. This should be the same value as the
+      result that was returned from the previous task that produced the
+      Trusted Artifact.
+  - name: PREFETCH_ARTIFACT
+    type: string
+    description: The Trusted Artifact URI pointing to the artifact with
+      the prefetched dependencies. Empty by default for builds without
+      prefetch.
+    default: ""
+additionalSteps:
+  - at: 0
+    name: use-trusted-artifact
+    image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:97b7ae2335d5d6de63b622fc3b00d543d7606506294bd0f76a0cbf37ec37380d
+    args:
+      - use
+      - $(params.SOURCE_ARTIFACT)=/var/workdir/source
+      - $(params.PREFETCH_ARTIFACT)=/var/workdir/prefetch
+    # additionalSteps replace generator `add:`; keep useTAVolumeMount equivalent.
+    volumeMounts:
+      - mountPath: /etc/pki/tls/certs/ca-custom-bundle.crt
+        name: trusted-ca
+        readOnly: true
+        subPath: ca-bundle.crt
+    computeResources:
+      limits:
+        memory: 256Mi
+      requests:
+        cpu: 200m
+        memory: 256Mi

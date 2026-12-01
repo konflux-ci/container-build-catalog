@@ -16,6 +16,12 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.12.2
+
+### Changed
+
+- Align min shrink with KONFLUX-14361: `use-trusted-artifact` floors `64Mi`/`50m`; keep prefetch/create at `256Mi`/`100m`; drop inherited `limits.cpu`.
+
 ## 0.12.1
 
 - Hermeto release - <https://github.com/hermetoproject/hermeto/releases/tag/0.65.1>

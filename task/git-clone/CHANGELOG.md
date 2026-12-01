@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.7
+
+### Changed
+
+- No functional change; companion oci-ta right-sizes `create-trusted-artifact` after `ta-generator@v1.2.0` (KONFLUX-16476).
+
 ## 0.2.6
 
 ### Changed

@@ -1,9 +1,31 @@
 ---
+# Note: use-trusted-artifact is an additionalStep (not recipe `add:`) so
+# computeResources survive `hack/generate-ta-tasks.sh` / check-ta CI.
+# Fleet MAX+5% (15d / 5% margin, 2026-11-12): ~2945Mi → 3Gi / ~700m.
 base: ../source-build/source-build.yaml
-add:
-  - use-source
-  - use-prefetch
 newPrefetchNaming: true
+addParams:
+  - name: SOURCE_ARTIFACT
+    type: string
+    description: The Trusted Artifact URI pointing to the artifact with the application source code.
+  - name: PREFETCH_ARTIFACT
+    type: string
+    description: The Trusted Artifact URI pointing to the artifact with the prefetched dependencies.
+    default: ""
+additionalSteps:
+  - at: 0
+    name: use-trusted-artifact
+    image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:97b7ae2335d5d6de63b622fc3b00d543d7606506294bd0f76a0cbf37ec37380d
+    args:
+      - use
+      - $(params.SOURCE_ARTIFACT)=/var/workdir/source
+      - $(params.PREFETCH_ARTIFACT)=/var/workdir/prefetch
+    computeResources:
+      limits:
+        memory: 3Gi
+      requests:
+        cpu: 700m
+        memory: 3Gi
 removeWorkspaces:
   - workspace
 removeVolumes:
