@@ -68,7 +68,10 @@ var TestScenarios = []TestScenarioSpec{
 			"tasks.required_tasks_found:tpa-scan", "base_image_registries.base_image_permitted:quay.io/devfile/python",
 			"test.no_erred_tests:ecosystem-cert-preflight-checks", "test.no_failed_tests:ecosystem-cert-preflight-checks",
 			"test.no_skipped_tests:sast-snyk-check-oci-ta", "tasks.required_untrusted_task_found", "trusted_task.trusted",
-			"slsa_build_scripted_build.image_built_by_trusted_task"},
+			"slsa_build_scripted_build.image_built_by_trusted_task",
+			"attestation_type.pipelinerun_attestation_found", "sbom.found",
+			"base_image_registries.base_image_info_found",
+			"slsa_source_correlated.attested_source_code_reference"},
 	},
 	{
 		Name:               "sample-python-basic-symlink",
