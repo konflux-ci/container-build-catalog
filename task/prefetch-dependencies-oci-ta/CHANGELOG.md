@@ -20,7 +20,7 @@ If that's not something you ever plan to do, consider removing this section.
 
 ### Changed
 
-- Pin `ta-generator@v1.2.0` and right-size TA/prefetch resources (KONFLUX-14361 / KONFLUX-16476).
+- Right-size TA/prefetch resources after repo pin `hack/generate-ta-tasks.sh` → `ta-generator@v1.2.0` (KONFLUX-14361 / KONFLUX-16476).
 - `use-trusted-artifact`: `2Gi`/`350m` via recipe `additionalSteps`.
 - `create-trusted-artifact`: `8Gi`/`1100m` (req=lim, no `limits.cpu`).
 - `prefetch-dependencies`: `6Gi`/`1950m` (inherits from base).

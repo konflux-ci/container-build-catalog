@@ -15,7 +15,7 @@ If that's not something you ever plan to do, consider removing this section.
 
 ### Changed
 
-- Pin `ta-generator@v1.2.0` and override `use-trusted-artifact` to analyzer floor `64Mi`/`50m` via recipe `additionalSteps`.
+- Override `use-trusted-artifact` to analyzer floor `64Mi`/`50m` via recipe `additionalSteps` (`hack/generate-ta-tasks.sh` pin `ta-generator@v1.2.0`).
 
 ## 0.2.5
 

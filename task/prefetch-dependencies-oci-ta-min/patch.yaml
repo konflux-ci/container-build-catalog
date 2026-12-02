@@ -7,7 +7,7 @@
 #      2	prefetch-dependencies
 #      3	create-trusted-artifact
 
-# use-trusted-artifact step — intentional min floors (full oci-ta uses 2Gi/350m)
+# use-trusted-artifact
 - op: test
   path: /spec/steps/1/name
   value: use-trusted-artifact
@@ -21,7 +21,7 @@
   path: /spec/steps/1/computeResources/requests/cpu
   value: 50m
 
-# prefetch-dependencies step — keep shrink (inherits no limits.cpu from oci-ta)
+# prefetch-dependencies
 - op: test
   path: /spec/steps/2/name
   value: prefetch-dependencies
@@ -35,7 +35,7 @@
   path: /spec/steps/2/computeResources/requests/cpu
   value: 100m
 
-# create-trusted-artifact step — keep shrink
+# create-trusted-artifact
 - op: test
   path: /spec/steps/3/name
   value: create-trusted-artifact

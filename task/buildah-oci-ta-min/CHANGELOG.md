@@ -17,10 +17,6 @@ If that's not something you ever plan to do, consider removing this section.
 
 - Set `use-trusted-artifact` min floor to `64Mi`/`50m` (full `buildah-oci-ta` is `256Mi`/`200m`).
 
-### Fixed
-
-- Keep `trusted-ca` `volumeMounts` on `use-trusted-artifact` (inherited from `buildah-oci-ta`).
-
 ## 0.16.1
 
 ### Fixed

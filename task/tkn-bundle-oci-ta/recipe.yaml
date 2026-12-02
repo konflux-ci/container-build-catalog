@@ -1,7 +1,4 @@
 ---
-# Note: use-trusted-artifact is an additionalStep (not recipe `add:`) so
-# computeResources survive `hack/generate-ta-tasks.sh` / check-ta CI.
-# Analyzer floor 64Mi/50m (below ta-generator@v1.2.0 default 3Gi/50m).
 base: ../tkn-bundle/tkn-bundle.yaml
 removeWorkspaces:
   - source

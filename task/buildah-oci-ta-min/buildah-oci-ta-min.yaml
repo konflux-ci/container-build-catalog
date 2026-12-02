@@ -137,7 +137,7 @@ spec:
     type: string
   - default: ""
     description: The Trusted Artifact URI pointing to the artifact with the prefetched
-      dependencies. Empty by default for builds without prefetch.
+      dependencies.
     name: PREFETCH_ARTIFACT
     type: string
   - default: ""
@@ -210,8 +210,7 @@ spec:
     name: SKIP_UNUSED_STAGES
     type: string
   - description: The Trusted Artifact URI pointing to the artifact with the application
-      source code. This should be the same value as the result that was returned from
-      the previous task that produced the Trusted Artifact.
+      source code.
     name: SOURCE_ARTIFACT
     type: string
   - default: ""

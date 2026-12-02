@@ -1,9 +1,4 @@
 ---
-# Note: use-trusted-artifact is an additionalStep (not recipe `add:`) so
-# computeResources survive `hack/generate-ta-tasks.sh` / check-ta CI.
-# Sized from fleet MAX+5% (15d / 5% margin, 2026-11-12): ~246Mi → 256Mi.
-# Deleting generator `add: [use-source, use-prefetch]` is intentional — those
-# shortcuts cannot carry per-step computeResources through regenerate.
 base: ../buildah/buildah.yaml
 removeParams:
   - BUILDER_IMAGE
@@ -19,14 +14,11 @@ addParams:
   - name: SOURCE_ARTIFACT
     type: string
     description: The Trusted Artifact URI pointing to the artifact with
-      the application source code. This should be the same value as the
-      result that was returned from the previous task that produced the
-      Trusted Artifact.
+      the application source code.
   - name: PREFETCH_ARTIFACT
     type: string
     description: The Trusted Artifact URI pointing to the artifact with
-      the prefetched dependencies. Empty by default for builds without
-      prefetch.
+      the prefetched dependencies.
     default: ""
 additionalSteps:
   - at: 0
@@ -36,7 +28,6 @@ additionalSteps:
       - use
       - $(params.SOURCE_ARTIFACT)=/var/workdir/source
       - $(params.PREFETCH_ARTIFACT)=/var/workdir/prefetch
-    # additionalSteps replace generator `add:`; keep useTAVolumeMount equivalent.
     volumeMounts:
       - mountPath: /etc/pki/tls/certs/ca-custom-bundle.crt
         name: trusted-ca

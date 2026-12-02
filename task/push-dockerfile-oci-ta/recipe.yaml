@@ -1,7 +1,4 @@
 ---
-# Note: use-trusted-artifact is an additionalStep (not recipe `add:`) so
-# computeResources survive `hack/generate-ta-tasks.sh` / check-ta CI.
-# Sized from fleet MAX+5% (15d / 5% margin, 2026-11-12): ~748Mi → 768Mi.
 base: ../push-dockerfile/push-dockerfile.yaml
 preferStepTemplate: true
 removeWorkspaces:

@@ -1,7 +1,4 @@
 ---
-# Note: use-trusted-artifact is an additionalStep (not recipe `add:`) so
-# computeResources survive `hack/generate-ta-tasks.sh` / check-ta CI.
-# Fleet MAX+5% (15d / 5% margin, 2026-11-12): ~2945Mi → 3Gi / ~700m.
 base: ../source-build/source-build.yaml
 newPrefetchNaming: true
 addParams:

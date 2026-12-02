@@ -1,8 +1,4 @@
 ---
-# Note: use-/create-trusted-artifact are additionalSteps (not recipe `add:`)
-# so computeResources survive `hack/generate-ta-tasks.sh` / check-ta CI.
-# Fleet MAX+5% (15d / 5% margin, 2026-11-12): use-TA ~2Gi, create-TA ~8Gi.
-# `add: []` avoids duplicating the generator's use/create steps when we own them.
 base: ../prefetch-dependencies/prefetch-dependencies.yaml
 add: []
 newPrefetchNaming: true
