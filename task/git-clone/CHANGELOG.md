@@ -4,7 +4,7 @@
 
 ### Changed
 
-- No functional change; companion oci-ta right-sizes `create-trusted-artifact` after `ta-generator@v1.2.0` (KONFLUX-16476).
+- Version bump to stay aligned with `git-clone-oci-ta`. No change to task behavior.
 
 ## 0.2.6
 

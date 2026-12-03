@@ -15,7 +15,7 @@ If that's not something you ever plan to do, consider removing this section.
 
 ### Changed
 
-- Set `use-trusted-artifact` to fleet MAX+5% `256Mi`/`200m` via recipe `additionalSteps` (generator `add:` hardcodes `3Gi`/`50m` and cannot be overridden per task).
+- Set `use-trusted-artifact` to `256Mi` memory and `200m` CPU.
 
 ## 0.16.1
 

@@ -20,7 +20,7 @@ If that's not something you ever plan to do, consider removing this section.
 
 ### Changed
 
-- Right-size `prefetch-dependencies` for OOM relief (KONFLUX-14361): memory `3Gi` → `6Gi` (req=lim), CPU request `1` → `1950m`, remove `limits.cpu`.
+- Raise `prefetch-dependencies` memory from `3Gi` to `6Gi` (request equals limit), set the CPU request to `1950m`, and drop the CPU limit.
 
 ## 0.12.1
 

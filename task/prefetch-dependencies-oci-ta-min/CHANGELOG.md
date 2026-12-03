@@ -20,7 +20,7 @@ If that's not something you ever plan to do, consider removing this section.
 
 ### Changed
 
-- Align min shrink with KONFLUX-14361: `use-trusted-artifact` floors `64Mi`/`50m`; keep prefetch/create at `256Mi`/`100m`; drop inherited `limits.cpu`.
+- Set `use-trusted-artifact` to `64Mi` memory and `50m` CPU. Keep prefetch and create steps at `256Mi`/`100m`, and drop inherited CPU limits.
 
 ## 0.12.1
 

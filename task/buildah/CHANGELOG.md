@@ -15,7 +15,7 @@ If that's not something you ever plan to do, consider removing this section.
 
 ### Changed
 
-- No functional change; companion oci-ta sets `use-trusted-artifact` computeResources via recipe `additionalSteps` after `ta-generator@v1.2.0` (KONFLUX-16476).
+- Version bump to stay aligned with `buildah-oci-ta`. No change to task behavior.
 
 ## 0.16.1
 

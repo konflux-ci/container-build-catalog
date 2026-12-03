@@ -15,7 +15,7 @@ If that's not something you ever plan to do, consider removing this section.
 
 ### Changed
 
-- Set `use-trusted-artifact` to fleet MAX+5% `3Gi`/`700m` via recipe `additionalSteps` (`hack/generate-ta-tasks.sh` pin `ta-generator@v1.2.0`).
+- Set `use-trusted-artifact` to `3Gi` memory and `700m` CPU.
 
 ## 0.4.0
 

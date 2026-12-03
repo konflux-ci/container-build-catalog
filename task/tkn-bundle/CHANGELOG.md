@@ -15,7 +15,7 @@ If that's not something you ever plan to do, consider removing this section.
 
 ### Changed
 
-- No functional change; companion oci-ta sets `use-trusted-artifact` to floor `64Mi`/`50m` (KONFLUX-16161 / KONFLUX-16476).
+- Version bump to stay aligned with `tkn-bundle-oci-ta`. No change to task behavior.
 
 ## 0.2.5
 

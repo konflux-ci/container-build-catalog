@@ -15,7 +15,7 @@ If that's not something you ever plan to do, consider removing this section.
 
 ### Changed
 
-- Override `use-trusted-artifact` to analyzer floor `64Mi`/`50m` via recipe `additionalSteps` (`hack/generate-ta-tasks.sh` pin `ta-generator@v1.2.0`).
+- Set `use-trusted-artifact` to `64Mi` memory and `50m` CPU.
 
 ## 0.2.5
 
