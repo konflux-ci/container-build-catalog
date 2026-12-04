@@ -21,8 +21,8 @@ metadata:
   namespace: rhtap-build-tenant
 spec:
   timeouts:
-    pipeline: "2h30m"
-    tasks: "2h"
+    pipeline: "3h"
+    tasks: "2h30m"
     finally: "30m"
   params:
   - name: git-url

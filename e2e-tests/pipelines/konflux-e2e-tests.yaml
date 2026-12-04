@@ -193,7 +193,7 @@ spec:
         - name: cluster-access-secret-name
           value: kfg-$(context.pipelineRun.name)
     - name: container-build-catalog-e2e-tests
-      timeout: 2h
+      timeout: 2h30m
       runAfter:
         - deploy-konflux
         - deploy-sigstore
