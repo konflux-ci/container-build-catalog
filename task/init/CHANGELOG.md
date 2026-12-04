@@ -9,6 +9,10 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.4.4
+
+- Fictional update to perform migration that adds task-sast-crypto-scan task into build pipeline.
+
 ## 0.4.3
 
 - Pipeline upgrade: Add opt-in reproducibility parameters `source-date-epoch`, `rewrite-timestamp`, and `omit-history` at pipeline level, wired into the buildah build task
