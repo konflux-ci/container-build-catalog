@@ -1,6 +1,7 @@
 package build
 
 import (
+	"context"
 	"fmt"
 	"strings"
 	"time"
@@ -20,9 +21,22 @@ import (
 	. "github.com/onsi/gomega"
 	"github.com/openshift/library-go/pkg/image/reference"
 	pipeline "github.com/tektoncd/pipeline/pkg/apis/pipeline/v1"
+	"k8s.io/apimachinery/pkg/api/equality"
 	k8serrors "k8s.io/apimachinery/pkg/api/errors"
 	"knative.dev/pkg/apis"
 )
+
+func ginkgoDecorators(scenarioName string) []any {
+	decorators := []any{Ordered}
+	// Serial allows the user to mark specs and containers of specs as only eligible to run in serial.
+	// https://onsi.github.io/ginkgo/#the-serial-decorator
+	// Keyless signing is turned on by the konflux-info/cluster-config ConfigMap, which
+	// is cluster wide state so that it cannot overlap with any other scenario.
+	if GetScenario(scenarioName).KeylessSigning {
+		decorators = append(decorators, Serial)
+	}
+	return decorators
+}
 
 var _ = framework.BuildSuiteDescribe("Build pipeline E2E test", Label("build-pipeline-e2e"), func() {
 	defer GinkgoRecover()
@@ -30,7 +44,7 @@ var _ = framework.BuildSuiteDescribe("Build pipeline E2E test", Label("build-pip
 	scenarioEntries := GetScenarioEntries()
 	DescribeTableSubtree("Build pipeline", func(scenarioName string) {
 		// separate Describe is needed to avoid skipping tests for other scenarios when one fails
-		Describe(fmt.Sprintf("scenario %q", scenarioName), Ordered, func() {
+		Describe(fmt.Sprintf("scenario %q", scenarioName), ginkgoDecorators(scenarioName), func() {
 			var f *framework.Framework
 			var err error
 			var application *appservice.Application
@@ -41,6 +55,7 @@ var _ = framework.BuildSuiteDescribe("Build pipeline E2E test", Label("build-pip
 			var buildPipelineRun *pipeline.PipelineRun
 			var snapshot *appservice.Snapshot
 			var integrationTestScenario *integrationApi.IntegrationTestScenario
+			var oidcIssuer string
 
 			BeforeAll(func() {
 				f, err = framework.NewFramework(fmt.Sprintf("build-e2e-%s", scenarioName))
@@ -51,12 +66,22 @@ var _ = framework.BuildSuiteDescribe("Build pipeline E2E test", Label("build-pip
 				application, err = f.AsKubeAdmin.HasController.CreateApplication(applicationName, testNamespace)
 				Expect(err).ShouldNot(HaveOccurred(), fmt.Sprintf("failed to create application %s", applicationName))
 
-				componentName = fmt.Sprintf("component-%s-%s", scenarioName, util.GenerateRandomString(4))
-				component, err = CreateComponent(f, scenarioName, testNamespace, componentName, application)
-				Expect(err).ShouldNot(HaveOccurred(), fmt.Sprintf("failed to create component for scenario: %s", scenarioName))
-
 				scenario = GetScenario(scenarioName)
 				GinkgoWriter.Printf("RUNNING SCENARIO: %s\n", scenario.Name)
+
+				componentName = fmt.Sprintf("component-%s-%s", scenarioName, util.GenerateRandomString(4))
+
+				if scenario.KeylessSigning {
+					if !IsSigstoreStackDeployed(f.AsKubeAdmin.CommonController.KubeRest()) {
+						Skip("the cluster has no sigstore stack, run the deploy-sigstore task to enable this scenario")
+					}
+					var disableFunc func()
+					oidcIssuer, disableFunc = EnableKeylessSigning(f, componentName)
+					DeferCleanup(disableFunc)
+				}
+
+				component, err = CreateComponent(f, scenarioName, testNamespace, componentName, application)
+				Expect(err).ShouldNot(HaveOccurred(), fmt.Sprintf("failed to create component for scenario: %s", scenarioName))
 
 				if scenario.Name != "sample-python-basic-symlink" {
 					defaultECP, err := f.AsKubeAdmin.TektonController.GetEnterpriseContractPolicy("default", "enterprise-contract-service")
@@ -70,9 +95,13 @@ var _ = framework.BuildSuiteDescribe("Build pipeline E2E test", Label("build-pip
 					}
 					ecpSpec := contract.PolicySpecWithSource(defaultECP.Spec, ecpSource)
 
-					_, err = f.AsKubeAdmin.TektonController.GetEnterpriseContractPolicy(ecPolicyName, testNamespace)
+					existing, err := f.AsKubeAdmin.TektonController.GetEnterpriseContractPolicy(ecPolicyName, testNamespace)
 					if k8serrors.IsNotFound(err) {
 						_, err = f.AsKubeAdmin.TektonController.CreateEnterpriseContractPolicy(ecPolicyName, testNamespace, ecpSpec)
+					} else if err == nil && !equality.Semantic.DeepEqual(existing.Spec, ecpSpec) {
+						// Update the EnterpriseContractPolicy spec if it differs.
+						existing.Spec = ecpSpec
+						err = f.AsKubeAdmin.TektonController.KubeRest().Update(context.Background(), existing)
 					}
 					Expect(err).ShouldNot(HaveOccurred())
 
@@ -165,6 +194,13 @@ var _ = framework.BuildSuiteDescribe("Build pipeline E2E test", Label("build-pip
 				}
 				// TODO: change the last argument once konflux-ci/e2e-tests drops clair-scan from the codebase.
 				Expect(build.ValidateBuildPipelineTestResults(buildPipelineRun, f.AsKubeAdmin.CommonController.KubeRest(), false, true)).To(Succeed())
+			})
+			It("should validate keyless signing workflow", func() {
+				if !scenario.KeylessSigning {
+					Skip("keyless signing validation is not needed for this scenario")
+					return
+				}
+				VerifyImageSignature(buildPipelineRun, testNamespace, oidcIssuer)
 			})
 			It("floating tags are created successfully", func() {
 				if !scenario.CheckAdditionalTags {
