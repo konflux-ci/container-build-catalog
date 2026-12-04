@@ -15,6 +15,7 @@ require (
 	github.com/tektoncd/pipeline v1.18.0
 	k8s.io/api v0.37.3
 	k8s.io/apimachinery v0.37.3
+	k8s.io/client-go v11.0.0+incompatible
 	knative.dev/pkg v0.0.0-20261128164606-138f16908f04
 	sigs.k8s.io/controller-runtime v0.25.3
 	sigs.k8s.io/yaml v1.6.0
@@ -173,7 +174,6 @@ require (
 	gopkg.in/warnings.v0 v0.1.2 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 	k8s.io/apiextensions-apiserver v0.37.3 // indirect
-	k8s.io/client-go v11.0.0+incompatible // indirect
 	k8s.io/klog v1.0.0 // indirect
 	k8s.io/klog/v2 v2.140.0 // indirect
 	k8s.io/kube-openapi v0.0.0-20261124193638-7c5f465a2be7 // indirect
