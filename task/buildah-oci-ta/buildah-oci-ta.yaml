@@ -7,7 +7,7 @@ metadata:
     tekton.dev/pipelines.minVersion: 0.12.1
     tekton.dev/tags: image-build, konflux
   labels:
-    app.kubernetes.io/version: 0.16.1
+    app.kubernetes.io/version: 0.16.2
     build.appstudio.redhat.com/build_type: docker
 spec:
   description: |-
@@ -417,6 +417,12 @@ spec:
           name: trusted-ca
           readOnly: true
           subPath: ca-bundle.crt
+      computeResources:
+        limits:
+          memory: 256Mi
+        requests:
+          cpu: 200m
+          memory: 256Mi
     - name: build
       image: quay.io/konflux-ci/konflux-build-cli:1.0.1@sha256:2daf005ab54773c850a04fe6413107bcd88462d74d950cc05d7585e602ca94e9
       args:

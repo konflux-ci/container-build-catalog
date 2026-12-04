@@ -16,6 +16,12 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.12.2
+
+### Changed
+
+- Raise `prefetch-dependencies` memory from `3Gi` to `6Gi` (request equals limit), set the CPU request to `1950m`, and drop the CPU limit.
+
 ## 0.12.1
 
 - Hermeto release - <https://github.com/hermetoproject/hermeto/releases/tag/0.65.1>

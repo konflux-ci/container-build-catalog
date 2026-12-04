@@ -9,6 +9,14 @@ When you make changes without bumping the version right away, document them here
 If that's not something you ever plan to do, consider removing this section.
 -->
 
+*Nothing yet.*
+
+## 0.2.6
+
+### Changed
+
+- Version bump to stay aligned with `tkn-bundle-oci-ta`. No change to task behavior.
+
 ## 0.2.5
 
 ### Changed

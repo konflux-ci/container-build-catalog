@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.7
+
+### Changed
+
+- Version bump to stay aligned with `git-clone-oci-ta`. No change to task behavior.
+
 ## 0.2.6
 
 ### Changed

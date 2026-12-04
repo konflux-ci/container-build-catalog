@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.7
+
+### Changed
+
+- Set `create-trusted-artifact` to `2Gi` memory and `900m` CPU.
+
 ## 0.2.6
 
 ### Changed

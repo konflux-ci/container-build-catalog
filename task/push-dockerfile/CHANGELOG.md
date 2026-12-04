@@ -11,6 +11,12 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.3.2
+
+### Changed
+
+- Version bump to stay aligned with `push-dockerfile-oci-ta`. No change to task behavior.
+
 ## 0.3.1
 
 ### Fixed
