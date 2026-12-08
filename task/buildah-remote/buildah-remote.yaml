@@ -371,7 +371,6 @@ spec:
     - $(params.ANNOTATIONS[*])
     computeResources:
       limits:
-        cpu: 4600m
         memory: 8Gi
       requests:
         cpu: 4600m
@@ -905,7 +904,6 @@ spec:
     workingDir: $(workspaces.source.path)
   - computeResources:
       limits:
-        cpu: 100m
         memory: 256Mi
       requests:
         cpu: 100m

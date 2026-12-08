@@ -9,7 +9,9 @@ When you make changes without bumping the version right away, document them here
 If that's not something you ever plan to do, consider removing this section.
 -->
 
-*Nothing yet.*
+### Changed
+
+- Dropped `limits.cpu` on steps that still had a CPU limit (requests unchanged; KONFLUX-16157).
 
 ## 0.16.1
 
