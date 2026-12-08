@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-# Created for task: init@0.4.4
+# Created for task: init@0.4.5
 # Creation time: 2026-12-04T09:33:40+00:00
 #
 # Temporarily add sast-crypto-scan to the build pipeline.
