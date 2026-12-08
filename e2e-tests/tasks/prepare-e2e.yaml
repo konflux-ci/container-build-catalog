@@ -119,6 +119,13 @@ spec:
           exit 1
         fi
 
+        if [[ "$EVENT_TYPE" == "push" ]]; then
+          echo "e2e execution is not needed applicable for push event, skipping..."
+          echo -n "$EVENT_TYPE" > "$(results.test-event-type.path)"
+          echo -n "false" > "$(results.run-e2e.path)"
+          exit 0
+        fi
+
         # List every path changed in the PR (one GitHub pagination pass). Used by
         # load_pr_catalog_changes to derive both task/ and pipelines/ catalog dirs.
         fetch_pr_changed_files() {
