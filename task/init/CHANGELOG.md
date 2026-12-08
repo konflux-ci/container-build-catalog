@@ -9,7 +9,7 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
-## 0.4.5
+## 0.4.4
 
 - Pipeline upgrade: Add sast-crypto-scan task into build pipeline.
 
