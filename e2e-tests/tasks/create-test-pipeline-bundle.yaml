@@ -80,7 +80,7 @@ spec:
         python3 -m venv /tmp/venv
 
         # renovate: datasource=github-releases depName=konflux-ci/pipeline-migration-tool
-        PMT_VERSION=v0.9.0
+        PMT_VERSION=v0.10.0
         /tmp/venv/bin/pip install "git+https://github.com/konflux-ci/pipeline-migration-tool@${PMT_VERSION}"
 
         go install github.com/mikefarah/yq/v4@latest
