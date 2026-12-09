@@ -246,6 +246,33 @@ func taskNames(tasks []tektonapi.PipelineTask) []string {
 }
 
 func Test_ReorderArrays(t *testing.T) {
+	t.Run("preserve migrated task ref params and bundle", func(t *testing.T) {
+		existing := tektonapi.Pipeline{Spec: tektonapi.PipelineSpec{
+			Tasks: []tektonapi.PipelineTask{{
+				Name: "sast-crypto-scan",
+				TaskRef: &tektonapi.TaskRef{ResolverRef: tektonapi.ResolverRef{
+					Resolver: "bundles",
+					Params: []tektonapi.Param{
+						{Name: "kind", Value: *StringValue("task")},
+						{Name: "name", Value: *StringValue("sast-crypto-scan-oci-ta")},
+						{Name: "bundle", Value: *StringValue("existing-bundle")},
+					},
+				}},
+			}},
+		}}
+		p := NewPipelineEditor(existing, &existing)
+		p.SetTaskRef("sast-crypto-scan", "sast-crypto-scan-oci-ta", "default-bundle")
+		p.ReorderArrays()
+
+		params := p.Pipeline.Spec.Tasks[0].TaskRef.Params
+		if got, want := taskParamNames(params), []string{"kind", "name", "bundle"}; !slices.Equal(got, want) {
+			t.Error("task ref params: expected", want, "got", got)
+		}
+		if got := params[2].Value.StringVal; got != "existing-bundle" {
+			t.Error("expected existing-bundle, got", got)
+		}
+	})
+
 	t.Run("nil existing leaves order unchanged", func(t *testing.T) {
 		source := pipelineWithParams("A", "B", "C")
 

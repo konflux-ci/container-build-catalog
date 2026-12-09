@@ -51,6 +51,13 @@ func GenerateTektonBundleBuilderOciTa(tektonBundleBuilder tektonapi.Pipeline, ex
 	)
 	p.AddTaskParam("sast-unicode-check", "SOURCE_ARTIFACT", StringValue("$(tasks.prefetch-dependencies.results.SOURCE_ARTIFACT)"))
 
+	p.SetTaskRef(
+		"sast-crypto-scan",
+		"sast-crypto-scan-oci-ta",
+		"quay.io/konflux-ci/tekton-catalog/task-sast-crypto-scan-oci-ta:0.4.0@sha256:fc2cf96afbade04a9fa058f70a828c3cb83a8d07c0582fc1075ccddf6a371abb",
+	)
+	p.AddTaskParam("sast-crypto-scan", "SOURCE_ARTIFACT", StringValue("$(tasks.prefetch-dependencies.results.SOURCE_ARTIFACT)"))
+
 	p.ReorderArrays()
 	return p.Pipeline, nil
 }
