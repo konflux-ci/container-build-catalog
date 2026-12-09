@@ -5,7 +5,7 @@ metadata:
     tekton.dev/pipelines.minVersion: 0.12.1
     tekton.dev/tags: image-build, konflux
   labels:
-    app.kubernetes.io/version: 0.16.1
+    app.kubernetes.io/version: 0.16.2
     build.appstudio.redhat.com/build_type: docker
   name: buildah-remote-oci-ta
 spec:
@@ -262,7 +262,8 @@ spec:
     name: caTrustConfigMapKey
     type: string
   - default: trusted-ca
-    description: The name of the ConfigMap to read CA bundle data from.
+    description: The name of the ConfigMap to read CA bundle data from. The CA bundle
+      is also made available to the build with 'buildah build --secret' using id=trusted-ca/ca-bundle.crt.
     name: caTrustConfigMapName
     type: string
   - description: The platform to build on
@@ -649,6 +650,7 @@ spec:
         --push
         --push-format "$PUSH_FORMAT"
         --secret-dirs "src=/additional-secret,name=$ADDITIONAL_SECRET,optional=true"
+        --secret-dirs "src=/mnt/trusted-ca,name=trusted-ca,optional=true"
         --workdir-mount "$WORKINGDIR_MOUNT"
         --target "$TARGET_STAGE"
         --inherit-labels="$INHERIT_BASE_IMAGE_LABELS"
