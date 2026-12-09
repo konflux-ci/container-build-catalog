@@ -190,6 +190,11 @@ func (p *PipelineEditor) ReorderArrays() {
 		reorder(task.Params, exTask.Params,
 			func(p tektonapi.Param) string { return p.Name })
 
+		if task.TaskRef != nil && exTask.TaskRef != nil {
+			reorder(task.TaskRef.Params, exTask.TaskRef.Params,
+				func(p tektonapi.Param) string { return p.Name })
+		}
+
 		if task.Matrix != nil && exTask.Matrix != nil {
 			reorder(task.Matrix.Params, exTask.Matrix.Params,
 				func(p tektonapi.Param) string { return p.Name })

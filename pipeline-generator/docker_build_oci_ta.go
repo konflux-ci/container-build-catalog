@@ -80,6 +80,13 @@ func GenerateDockerBuildOciTa(dockerBuild tektonapi.Pipeline, existing *tektonap
 	p.AddTaskParam("sast-unicode-check", "SOURCE_ARTIFACT", StringValue("$(tasks.prefetch-dependencies.results.SOURCE_ARTIFACT)"))
 
 	p.SetTaskRef(
+		"sast-crypto-scan",
+		"sast-crypto-scan-oci-ta",
+		"quay.io/konflux-ci/tekton-catalog/task-sast-crypto-scan-oci-ta:0.4.0@sha256:fc2cf96afbade04a9fa058f70a828c3cb83a8d07c0582fc1075ccddf6a371abb",
+	)
+	p.AddTaskParam("sast-crypto-scan", "SOURCE_ARTIFACT", StringValue("$(tasks.prefetch-dependencies.results.SOURCE_ARTIFACT)"))
+
+	p.SetTaskRef(
 		"push-dockerfile",
 		"push-dockerfile-oci-ta",
 		"quay.io/konflux-ci/tekton-catalog/task-push-dockerfile-oci-ta:0.3.1@sha256:5a6cbebd89e5bc163b38231859767f7f6a0dd66cf1333699574379f062731183",
