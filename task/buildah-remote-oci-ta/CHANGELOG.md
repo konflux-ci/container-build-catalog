@@ -11,6 +11,12 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.16.3
+
+### Changed
+
+- Set `use-trusted-artifact` to `3Gi` memory and `850m` CPU.
+
 ## 0.16.2
 
 ### Changed

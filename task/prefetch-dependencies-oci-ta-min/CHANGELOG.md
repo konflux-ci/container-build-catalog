@@ -16,6 +16,12 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.12.2
+
+### Changed
+
+- Set `use-trusted-artifact` to `64Mi` memory and `50m` CPU. Keep prefetch and create steps at `256Mi`/`100m`, and drop inherited CPU limits.
+
 ## 0.12.1
 
 - Hermeto release - <https://github.com/hermetoproject/hermeto/releases/tag/0.65.1>

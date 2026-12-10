@@ -11,6 +11,12 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.4.1
+
+### Changed
+
+- Version bump to stay aligned with `source-build-oci-ta`. No change to task behavior.
+
 ## 0.4.0
 
 ### Changed

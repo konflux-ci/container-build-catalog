@@ -5,7 +5,7 @@ metadata:
     tekton.dev/pipelines.minVersion: 0.12.1
     tekton.dev/tags: image-build, konflux
   labels:
-    app.kubernetes.io/version: 0.16.2
+    app.kubernetes.io/version: 0.16.3
     build.appstudio.redhat.com/build_type: docker
   name: buildah-remote-oci-ta
 spec:
@@ -373,7 +373,12 @@ spec:
     - use
     - $(params.SOURCE_ARTIFACT)=/var/workdir/source
     - $(params.PREFETCH_ARTIFACT)=/var/workdir/prefetch
-    computeResources: {}
+    computeResources:
+      limits:
+        memory: 3Gi
+      requests:
+        cpu: 850m
+        memory: 3Gi
     image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:97b7ae2335d5d6de63b622fc3b00d543d7606506294bd0f76a0cbf37ec37380d
     name: use-trusted-artifact
     volumeMounts:

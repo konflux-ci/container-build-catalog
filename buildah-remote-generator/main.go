@@ -16,6 +16,7 @@ package main
 import (
 	"bytes"
 	"flag"
+	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -35,9 +36,15 @@ import (
 func main() {
 	var buildahTask string
 	var buildahRemoteTask string
+	var useTAMemory string
+	var useTACPU string
+	var setUseTAOnly bool
 
 	flag.StringVar(&buildahTask, "buildah-task", "", "The location of the buildah task")
 	flag.StringVar(&buildahRemoteTask, "remote-task", "", "The location of the buildah-remote task to overwrite")
+	flag.BoolVar(&setUseTAOnly, "set-use-ta-only", false, "Update version and use-trusted-artifact resources on an existing remote task without regenerating it")
+	flag.StringVar(&useTAMemory, "use-ta-memory", "", "Memory request and limit for use-trusted-artifact when --set-use-ta-only is set")
+	flag.StringVar(&useTACPU, "use-ta-cpu", "", "CPU request for use-trusted-artifact when --set-use-ta-only is set")
 
 	opts := zap.Options{
 		Development: true,
@@ -48,6 +55,13 @@ func main() {
 	if buildahTask == "" || buildahRemoteTask == "" {
 		println("Must specify both buildah-task and remote-task params")
 		os.Exit(1)
+	}
+	if setUseTAOnly {
+		if err := patchUseTAOnly(buildahTask, buildahRemoteTask, useTAMemory, useTACPU); err != nil {
+			println(err.Error())
+			os.Exit(1)
+		}
+		return
 	}
 
 	task := tektonapi.Task{}
@@ -67,6 +81,48 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+}
+
+func patchUseTAOnly(sourcePath, remotePath, memory, cpu string) error {
+	if memory == "" || cpu == "" {
+		return fmt.Errorf("--set-use-ta-only requires --use-ta-memory and --use-ta-cpu")
+	}
+	source, err := os.ReadFile(filepath.Clean(sourcePath))
+	if err != nil {
+		return err
+	}
+	verRe := regexp.MustCompile(`app\.kubernetes\.io/version:\s*["']?([^"'\s]+)["']?`)
+	sm := verRe.FindSubmatch(source)
+	if sm == nil {
+		return fmt.Errorf("version label not found in %s", sourcePath)
+	}
+	version := string(sm[1])
+
+	remoteBytes, err := os.ReadFile(filepath.Clean(remotePath))
+	if err != nil {
+		return err
+	}
+	text := string(remoteBytes)
+	loc := verRe.FindStringSubmatchIndex(text)
+	if loc == nil {
+		return fmt.Errorf("version label not found in %s", remotePath)
+	}
+	text = text[:loc[2]] + version + text[loc[3]:]
+
+	pat := regexp.MustCompile(`(?m)    computeResources:(?: \{\}|)\n(?:      .*\n)*?    image: quay\.io/konflux-ci/build-trusted-artifacts:.*\n    name: use-trusted-artifact\n`)
+	found := pat.FindStringSubmatchIndex(text)
+	if found == nil {
+		return fmt.Errorf("use-trusted-artifact computeResources block not found in %s", remotePath)
+	}
+	matched := text[found[0]:found[1]]
+	imageRe := regexp.MustCompile(`    image: quay\.io/konflux-ci/build-trusted-artifacts:.*\n    name: use-trusted-artifact\n`)
+	image := imageRe.FindString(matched)
+	if image == "" {
+		return fmt.Errorf("use-trusted-artifact image line not found in %s", remotePath)
+	}
+	block := fmt.Sprintf("    computeResources:\n      limits:\n        memory: %s\n      requests:\n        cpu: %s\n        memory: %s\n%s", memory, cpu, memory, image)
+	text = text[:found[0]] + block + text[found[1]:]
+	return os.WriteFile(filepath.Clean(remotePath), []byte(text), 0660) //#nosec G306 -- matches the mode used for generated remote tasks
 }
 
 func decodeBytesToTektonObjbytes(bytes []byte, obj runtime.Object) runtime.Object {

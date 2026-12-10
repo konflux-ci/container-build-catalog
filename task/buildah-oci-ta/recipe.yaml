@@ -2,9 +2,6 @@
 base: ../buildah/buildah.yaml
 removeParams:
   - BUILDER_IMAGE
-add:
-  - use-source
-  - use-prefetch
 newPrefetchNaming: true
 removeWorkspaces:
   - source
@@ -13,3 +10,32 @@ replacements:
   workspaces.source.path: /var/workdir
 regexReplacements:
   "/workspace(/.*)": /var/workdir$1
+addParams:
+  - name: SOURCE_ARTIFACT
+    type: string
+    description: The Trusted Artifact URI pointing to the artifact with
+      the application source code.
+  - name: PREFETCH_ARTIFACT
+    type: string
+    description: The Trusted Artifact URI pointing to the artifact with
+      the prefetched dependencies.
+    default: ""
+additionalSteps:
+  - at: 0
+    name: use-trusted-artifact
+    image: quay.io/konflux-ci/build-trusted-artifacts:latest@sha256:97b7ae2335d5d6de63b622fc3b00d543d7606506294bd0f76a0cbf37ec37380d
+    args:
+      - use
+      - $(params.SOURCE_ARTIFACT)=/var/workdir/source
+      - $(params.PREFETCH_ARTIFACT)=/var/workdir/prefetch
+    volumeMounts:
+      - mountPath: /etc/pki/tls/certs/ca-custom-bundle.crt
+        name: trusted-ca
+        readOnly: true
+        subPath: ca-bundle.crt
+    computeResources:
+      limits:
+        memory: 256Mi
+      requests:
+        cpu: 200m
+        memory: 256Mi

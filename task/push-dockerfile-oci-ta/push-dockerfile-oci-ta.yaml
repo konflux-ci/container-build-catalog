@@ -7,7 +7,7 @@ metadata:
     tekton.dev/pipelines.minVersion: 0.12.1
     tekton.dev/tags: image-build, appstudio
   labels:
-    app.kubernetes.io/version: 0.3.1
+    app.kubernetes.io/version: 0.3.2
     build.appstudio.redhat.com/build_type: docker
 spec:
   description: Discover Dockerfile from source code and push it to registry
@@ -83,6 +83,12 @@ spec:
       args:
         - use
         - $(params.SOURCE_ARTIFACT)=/var/workdir/source
+      computeResources:
+        limits:
+          memory: 768Mi
+        requests:
+          cpu: 300m
+          memory: 768Mi
     - name: push
       image: quay.io/konflux-ci/konflux-build-cli:1.0.1@sha256:2daf005ab54773c850a04fe6413107bcd88462d74d950cc05d7585e602ca94e9
       command:

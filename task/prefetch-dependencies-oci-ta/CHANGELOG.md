@@ -16,6 +16,14 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.12.2
+
+### Changed
+
+- Set `use-trusted-artifact` to `2Gi` memory and `350m` CPU.
+- Set `create-trusted-artifact` to `8Gi` memory and `1100m` CPU (request equals limit, no CPU limit).
+- `prefetch-dependencies` stays at `6Gi` memory and `1950m` CPU.
+
 ## 0.12.1
 
 - Hermeto release - <https://github.com/hermetoproject/hermeto/releases/tag/0.65.1>
