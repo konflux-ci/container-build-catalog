@@ -11,6 +11,14 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.16.3
+
+### Fixed
+
+- Use Buildprobe metadata for SBOM image relationships even when
+  `CONTEXTUALIZE_SBOM` is `false`, retaining Dockerfile JSON as the fallback
+  when Buildprobe metadata is unavailable or invalid.
+
 ## 0.16.2
 
 ### Changed

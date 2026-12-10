@@ -5,7 +5,7 @@ metadata:
     tekton.dev/pipelines.minVersion: 0.12.1
     tekton.dev/tags: image-build, konflux
   labels:
-    app.kubernetes.io/version: 0.16.2
+    app.kubernetes.io/version: 0.16.3
     build.appstudio.redhat.com/build_type: docker
   name: buildah-remote
 spec:
@@ -601,6 +601,7 @@ spec:
           --sbom-format "$SBOM_TYPE"
           --syft-select-catalogers "$SBOM_SYFT_SELECT_CATALOGERS"
           --syft-image-output /shared/sbom-image.json
+          --buildprobe-output=/shared/buildprobe-metadata.yaml
         )
         if [[ "${HERMETIC}" == "false" && "${SBOM_SOURCE_SCAN_ENABLED}" == "true" ]]; then
           sbom_args+=(--syft-source-output /shared/sbom-source.json)
@@ -608,7 +609,6 @@ spec:
         if [ "${CONTEXTUALIZE_SBOM}" == "true" ]; then
           sbom_args+=(
             --builder-metadata-output=/shared/builder-metadata.json
-            --buildprobe-output=/shared/buildprobe-metadata.yaml
           )
         fi
       fi
