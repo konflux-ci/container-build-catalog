@@ -6,7 +6,7 @@ metadata:
     tekton.dev/pipelines.minVersion: 0.12.1
     tekton.dev/tags: image-build, konflux
   labels:
-    app.kubernetes.io/version: 0.16.1
+    app.kubernetes.io/version: 0.16.2
     build.appstudio.redhat.com/build_type: docker
   name: buildah-oci-ta-min
 spec:
@@ -380,7 +380,6 @@ spec:
     - $(params.ANNOTATIONS[*])
     computeResources:
       limits:
-        cpu: 500m
         memory: 1Gi
       requests:
         cpu: 500m
@@ -639,7 +638,6 @@ spec:
     - $(params.ADDITIONAL_BASE_IMAGES[*])
     computeResources:
       limits:
-        cpu: 100m
         memory: 256Mi
       requests:
         cpu: 100m
@@ -741,7 +739,6 @@ spec:
     workingDir: /var/workdir
   - computeResources:
       limits:
-        cpu: 100m
         memory: 512Mi
       requests:
         cpu: 100m

@@ -2,7 +2,7 @@ apiVersion: tekton.dev/v1
 kind: Task
 metadata:
   labels:
-    app.kubernetes.io/version: "0.16.1"
+    app.kubernetes.io/version: "0.16.2"
     build.appstudio.redhat.com/build_type: "docker"
   annotations:
     tekton.dev/pipelines.minVersion: "0.12.1"
@@ -335,7 +335,6 @@ spec:
     computeResources:
       limits:
         memory: 8Gi
-        cpu: 4600m
       requests:
         memory: 8Gi
         cpu: 4600m
@@ -709,7 +708,6 @@ spec:
     computeResources:
       limits:
         memory: 256Mi
-        cpu: 100m
       requests:
         memory: 256Mi
         cpu: 100m

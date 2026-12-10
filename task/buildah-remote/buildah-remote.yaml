@@ -5,7 +5,7 @@ metadata:
     tekton.dev/pipelines.minVersion: 0.12.1
     tekton.dev/tags: image-build, konflux
   labels:
-    app.kubernetes.io/version: 0.16.1
+    app.kubernetes.io/version: 0.16.2
     build.appstudio.redhat.com/build_type: docker
   name: buildah-remote
 spec:
@@ -371,7 +371,6 @@ spec:
     - $(params.ANNOTATIONS[*])
     computeResources:
       limits:
-        cpu: 4600m
         memory: 8Gi
       requests:
         cpu: 4600m
@@ -905,7 +904,6 @@ spec:
     workingDir: $(workspaces.source.path)
   - computeResources:
       limits:
-        cpu: 100m
         memory: 256Mi
       requests:
         cpu: 100m

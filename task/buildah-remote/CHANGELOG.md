@@ -11,6 +11,12 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.16.2
+
+### Changed
+
+- Dropped `limits.cpu` on steps that still had a CPU limit (requests unchanged).
+
 ## 0.16.1
 
 ### Fixed
