@@ -11,6 +11,12 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.16.3
+
+### Changed
+
+- Version bump to stay aligned with `buildah-oci-ta`. No change to task behavior.
+
 ## 0.16.2
 
 ### Changed

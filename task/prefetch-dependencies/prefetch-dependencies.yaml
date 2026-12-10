@@ -6,7 +6,7 @@ metadata:
     tekton.dev/pipelines.minVersion: 0.12.1
     tekton.dev/tags: image-build, konflux
   labels:
-    app.kubernetes.io/version: 0.12.1
+    app.kubernetes.io/version: 0.12.2
 spec:
   description: Task that prefetches project dependencies for hermetic build.
   params:
@@ -112,11 +112,12 @@ spec:
           # We have seen strange behavior where prefetch memory consumption is
           # abnormally high when CPU is unlimited and that lead to the pods being
           # OOMKilled. This was observed with golang backend only so far.
-          cpu: "1"
-          memory: 3Gi
+          # Keep memory req=lim; omit limits.cpu so the request is a scheduling
+          # floor and CPU can burst (KONFLUX-14361 / fleet MAX+5%).
+          memory: 6Gi
         requests:
-          cpu: "1"
-          memory: 3Gi
+          cpu: 1950m
+          memory: 6Gi
       when:
         - input: $(params.input)
           operator: notin
