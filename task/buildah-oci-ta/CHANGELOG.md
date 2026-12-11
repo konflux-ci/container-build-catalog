@@ -15,9 +15,11 @@ If that's not something you ever plan to do, consider removing this section.
 
 ### Fixed
 
-- Use Buildprobe metadata for SBOM image relationships even when
-  `CONTEXTUALIZE_SBOM` is `false`, retaining Dockerfile JSON as the fallback
-  when Buildprobe metadata is unavailable or invalid.
+- There are 2 approaches to image graph generation: using buildprobe and using
+  dockerfile-json. The latter has been reported to declare wrong image
+  relationships in extreme edge cases of containerfiles. Therefore, we are
+  changing the approach from dockerfile-json to buildprobe also for non-contextual
+  SBOMs, using dockerfile-json only as a fallback.
 
 ## 0.16.2
 
