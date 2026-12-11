@@ -11,6 +11,16 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.16.3
+
+### Fixed
+
+- There are 2 approaches to image graph generation: using buildprobe and using
+  dockerfile-json. The latter has been reported to declare wrong image
+  relationships in extreme edge cases of containerfiles. Therefore, we are
+  changing the approach from dockerfile-json to buildprobe also for non-contextual
+  SBOMs, using dockerfile-json only as a fallback.
+
 ## 0.16.2
 
 ### Changed
