@@ -54,7 +54,7 @@ func GenerateTektonBundleBuilderOciTa(tektonBundleBuilder tektonapi.Pipeline, ex
 	p.SetTaskRef(
 		"sast-crypto-scan",
 		"sast-crypto-scan-oci-ta",
-		"quay.io/konflux-ci/tekton-catalog/task-sast-crypto-scan-oci-ta:0.4.0@sha256:fc2cf96afbade04a9fa058f70a828c3cb83a8d07c0582fc1075ccddf6a371abb",
+		"quay.io/konflux-ci/tekton-catalog/task-sast-crypto-scan-oci-ta:0.4.0@sha256:386eb697326b76bba2b3404567170ff94bfc66bced44cb7fd91643e9920e8419",
 	)
 	p.AddTaskParam("sast-crypto-scan", "SOURCE_ARTIFACT", StringValue("$(tasks.prefetch-dependencies.results.SOURCE_ARTIFACT)"))
 
