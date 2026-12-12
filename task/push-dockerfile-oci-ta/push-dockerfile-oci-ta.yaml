@@ -90,7 +90,7 @@ spec:
           cpu: 300m
           memory: 768Mi
     - name: push
-      image: quay.io/konflux-ci/konflux-build-cli:1.0.1@sha256:2daf005ab54773c850a04fe6413107bcd88462d74d950cc05d7585e602ca94e9
+      image: quay.io/konflux-ci/konflux-build-cli:1.2.0@sha256:47dcd694da7b715a633bfc178a619890f1de69d53813d37ba19214cf2edb0d0a
       command:
         - konflux-build-cli
         - image
