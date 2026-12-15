@@ -11,6 +11,16 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.16.4
+
+### Fixed
+
+- There are 2 approaches to image graph generation in SBOMs by mobster: using
+  buildprobe and using dockerfile-json. The latter has been reported to declare
+  wrong image relationships in extreme edge cases of containerfiles. Till now we used buildprobe only in non-hermetic builds. Now we will use it
+  for all builds in Konflux, leaving dockerfile-json only as a fallback if
+  buildprobe fails to resolve images used during the build.
+
 ## 0.16.3
 
 ### Changed
