@@ -424,7 +424,7 @@ spec:
           cpu: 200m
           memory: 256Mi
     - name: build
-      image: quay.io/konflux-ci/konflux-build-cli:1.2.0@sha256:47dcd694da7b715a633bfc178a619890f1de69d53813d37ba19214cf2edb0d0a
+      image: quay.io/konflux-ci/konflux-build-cli:1.2.1@sha256:ab17857187a2996e1bb618d45ae19c5ab72c297b50589891a528261bbeb81ff6
       args:
         - --build-args
         - $(params.BUILD_ARGS[*])
