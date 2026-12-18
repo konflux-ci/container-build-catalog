@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.8
+
+### Changed
+
+- Updated Konflux Build CLI from 1.0.1 to [1.2.1][kbc-1.2.1].
+
+[kbc-1.2.1]: https://github.com/konflux-ci/konflux-build-cli/blob/main/CHANGELOG.md#121---2026-12-15
+
 ## 0.2.7
 
 ### Changed

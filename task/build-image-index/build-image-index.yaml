@@ -2,7 +2,7 @@ apiVersion: tekton.dev/v1
 kind: Task
 metadata:
   labels:
-    app.kubernetes.io/version: "0.4.1"
+    app.kubernetes.io/version: "0.4.2"
   annotations:
     tekton.dev/pipelines.minVersion: "0.12.1"
     tekton.dev/tags: "image-build, konflux"
@@ -99,7 +99,7 @@ spec:
         mountPath: /mnt/trusted-ca
         readOnly: true
   steps:
-  - image: quay.io/konflux-ci/konflux-build-cli:1.0.1@sha256:2daf005ab54773c850a04fe6413107bcd88462d74d950cc05d7585e602ca94e9
+  - image: quay.io/konflux-ci/konflux-build-cli:1.2.1@sha256:ab17857187a2996e1bb618d45ae19c5ab72c297b50589891a528261bbeb81ff6
     # per https://kubernetes.io/docs/concepts/containers/images/#imagepullpolicy-defaulting
     # the cluster will set imagePullPolicy to IfNotPresent
     name: build
@@ -126,7 +126,8 @@ spec:
 
       chown root:root /var/lib/containers
 
-      sed -i 's/^\s*short-name-mode\s*=\s*.*/short-name-mode = "disabled"/' /etc/containers/registries.conf
+      mkdir -p /etc/containers/registries.conf.d
+      printf '%s\n' 'short-name-mode = "disabled"' >/etc/containers/registries.conf.d/99-short-name-mode.conf
 
       echo "[$(date --utc -Ins)] Update CA trust"
 

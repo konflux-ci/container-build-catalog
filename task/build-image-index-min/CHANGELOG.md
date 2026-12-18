@@ -11,6 +11,14 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.4.2
+
+### Changed
+
+- Updated Konflux Build CLI from 1.0.1 to [1.2.1][kbc-1.2.1].
+
+[kbc-1.2.1]: https://github.com/konflux-ci/konflux-build-cli/blob/main/CHANGELOG.md#121---2026-12-15
+
 ## 0.4.1
 
 ### Changed

@@ -9,7 +9,7 @@ metadata:
     tekton.dev/platforms: linux/amd64,linux/s390x,linux/ppc64le,linux/arm64
     tekton.dev/tags: git
   labels:
-    app.kubernetes.io/version: 0.2.7
+    app.kubernetes.io/version: 0.2.8
   name: git-clone-oci-ta-min
 spec:
   description: The git-clone-oci-ta Task will clone a repo from the provided url and
@@ -206,7 +206,7 @@ spec:
       value: /var/workdir
     - name: KBC_GIT_CLONE_SUBDIRECTORY
       value: source
-    image: quay.io/konflux-ci/konflux-build-cli:1.0.1@sha256:2daf005ab54773c850a04fe6413107bcd88462d74d950cc05d7585e602ca94e9
+    image: quay.io/konflux-ci/konflux-build-cli:1.2.1@sha256:ab17857187a2996e1bb618d45ae19c5ab72c297b50589891a528261bbeb81ff6
     name: clone
     script: |
       #!/usr/bin/env bash
