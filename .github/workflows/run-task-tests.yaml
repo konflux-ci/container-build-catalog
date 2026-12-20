@@ -86,7 +86,7 @@ jobs:
         with:
           repository: 'konflux-ci/konflux-ci'
           path: konflux-ci
-          ref: cfd121585ddd7f09292ef6e27444ee4d7519f3cb
+          ref: 53b89486a7ac33c41deb1cfca82a25fc3897ac33
 
       - name: Create k8s Kind Cluster
         if: steps.changed-task-dirs.outputs.any_changed == 'true'
