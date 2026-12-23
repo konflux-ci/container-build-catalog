@@ -4,7 +4,7 @@ kind: Task
 metadata:
   name: source-build
   labels:
-    app.kubernetes.io/version: "0.5.0"
+    app.kubernetes.io/version: "0.6.0"
   annotations:
     tekton.dev/pipelines.minVersion: "0.12.1"
     tekton.dev/tags: "konflux"
@@ -17,6 +17,12 @@ spec:
     - name: BINARY_IMAGE_DIGEST
       description: Digest of the binary image.
       type: string
+    - name: IMAGE_EXPIRES_AFTER
+      description: >-
+        Delete image tag after specified time. Empty means to keep the image tag.
+        Time values could be something like 1h, 2d, 3w for hours, days, and weeks, respectively.
+      type: string
+      default: ""
     - name: BASE_IMAGES
       description: >-
         By default, the task inspects the SBOM of the binary image to find the base image.
@@ -67,6 +73,8 @@ spec:
         value: "$(params.BINARY_IMAGE)"
       - name: BINARY_IMAGE_DIGEST
         value: "$(params.BINARY_IMAGE_DIGEST)"
+      - name: IMAGE_EXPIRES_AFTER
+        value: "$(params.IMAGE_EXPIRES_AFTER)"
     imagePullPolicy: IfNotPresent
     volumeMounts:
       - name: source-build-work-place
@@ -173,6 +181,7 @@ spec:
           --prefetch-artifacts-dir "$(workspaces.workspace.path)/prefetch" \
           --base-images "$BASE_IMAGES" \
           --ignore-unsigned-image="$IGNORE_UNSIGNED_IMAGE" \
+          --quay-image-expires-after "$IMAGE_EXPIRES_AFTER" \
           --registry-allowlist registry.access.redhat.com \
           --registry-allowlist registry.redhat.io \
           --signature-policy "${policy_dir}/policy.json" \

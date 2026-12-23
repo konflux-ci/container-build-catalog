@@ -11,6 +11,13 @@ If that's not something you ever plan to do, consider removing this section.
 
 *Nothing yet.*
 
+## 0.6.0
+
+### Added
+
+- Optional `IMAGE_EXPIRES_AFTER` parameter to set the source image's Quay
+  expiration label.
+
 ## 0.5.0
 
 ### Changed
