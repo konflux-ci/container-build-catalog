@@ -33,7 +33,10 @@ jobs:
           DEBIAN_FRONTEND=noninteractive \
           sudo apt-get install -y --no-install-recommends \
               tzdata python3-ruamel.yaml
-          pip install 'git+https://github.com/konflux-ci/pipeline-migration-tool@v0.10.0' --user
+
+          # renovate: datasource=github-releases depName=konflux-ci/pipeline-migration-tool
+          PMT_VERSION=v0.10.0
+          pip install "git+https://github.com/konflux-ci/pipeline-migration-tool@${PMT_VERSION}"
 
           kubectl get all -n tekton-pipelines
           # Require name main
