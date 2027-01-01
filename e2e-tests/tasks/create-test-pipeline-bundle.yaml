@@ -51,7 +51,7 @@ spec:
       description: "Tekton Bundle Builder OCI TA Pipeline Bundle Reference"
   steps:
     - name: create-bundle
-      image: registry.access.redhat.com/ubi10/go-toolset:1.26.10@sha256:5d2ab83e88506afee6bcc909fdab425ab979725ab30d6ad43a02aaa77e2258ff
+      image: registry.access.redhat.com/ubi10/go-toolset:1.27.5@sha256:11d57ab84cf82271015b7918bb9d3fd46e95128cbf62dc95e0e168d07e32f77b
       workingDir: /workspace/source
       volumeMounts:
         - name: konflux-ci-secrets-volume
