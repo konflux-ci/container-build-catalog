@@ -1,5 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>konflux-ci/build-renovate-presets//default.jsonc"],
   "ignorePaths": [
     ".github/actions/install-tkn/action.yaml",
     ".github/resources/workspace-template.yaml",
@@ -30,12 +31,6 @@
         "schedule": [
           "at any time"
         ]
-      },
-      {
-        "matchPackageNames": [
-          "quay.io/konflux-ci/build-trusted-artifacts"
-        ],
-        "schedule": ["monthly"]
       },
       {
         "matchPackageNames": [
@@ -77,12 +72,6 @@
         "schedule": [
           "monthly"
         ]
-      },
-      {
-        "matchDepTypes": [
-          "indirect"
-        ],
-        "enabled": false
       }
     ]
   },
@@ -108,23 +97,6 @@
         "value: (?:['\"])?(?<depName>[0-9a-z./-]+)(?::(?<currentValue>[0-9a-z.-]+))?@(?<currentDigest>sha256:[a-f0-9]{64})(?:['\"])?"
       ],
       "datasourceTemplate": "docker"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": [
-        "e2e-tests/**"
-      ],
-      "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+\\w+_VERSION=(?<currentValue>\\S+)"
-      ],
-      "description": "Tool versions pinned as shell variables in e2e-tests Tekton task scripts"
-    }
-  ],
-  "packageRules": [
-    {
-      "matchPackageNames": ["registry.access.redhat.com/ubi10/go-toolset"],
-      "allowedVersions": "< 2.0",
-      "schedule": ["monthly"]
     }
   ]
 }
